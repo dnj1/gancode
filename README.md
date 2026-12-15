@@ -1,12 +1,12 @@
 # GANCODE
 
-Ganciclovir Analysis of Nanopore Current for On-genome Drug Embedding detection — a deep learning framework for detecting the nucleoside analog drug ganciclovir (GCV) directly from nanopore sequencing signal, trained on synthetic degenerate oligonucleotides and applied to CMV-infected fibroblast cells.
+Ganciclovir Analysis of Nanopore Current for On-genome Drug Embedding detection is deep learning framework for detecting the nucleoside analog drug ganciclovir (GCV) directly from nanopore sequencing signal. It is trained on synthetic degenerate oligonucleotides and applied to CMV-infected fibroblast cells.
 
-This repository contains the core analysis pipeline (feature extraction, model training, validation, and genomic application) and the trained production model weights. It does not include raw sequencing data (pod5/BAM files) or the intermediate feature tables, which are too large to host here.
+This repository contains the core analysis pipeline (feature extraction, model training, validation, and genomic application) and the trained production model weights. It does not include raw sequencing data (pod5/BAM files) or the intermediate feature tables as they are too large to host here.
 
 ## Pipeline
 
-Scripts are numbered in the order they run. Each script's docstring (where present) and its hardcoded `OUT`/path variables describe its expected inputs and outputs — **update those paths to point at your own data directory** before running; they currently assume the original project's absolute paths.
+Scripts are numbered in the order they run. Each script's docstring (where present) and its hardcoded `OUT`/path variables describe its expected inputs and outputs. Update those paths to point at your own data directory before running; they currently assume the original project's absolute paths.
 
 1. **`scripts/01_feature_extraction/`** — extracts per-read signal and basecall features from nanopore chunks.
    - `extract_full_resolution_features.py`: 100 raw ionic-current samples plus flanking-base dwell/mean/std kinetics, centered on each read's reference G (or GCV) position.
