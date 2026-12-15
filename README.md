@@ -34,4 +34,4 @@ The GCV incorporation score for a read is the unweighted average of the GBM and 
 
 ## Requirements
 
-See `requirements.txt`. Feature extraction additionally requires Oxford Nanopore's `remora` package (for `CoreRemoraDataset`) and `pod5`/`pysam` for reading raw signal and alignment data.
+See `requirements.txt`.
